@@ -1,0 +1,222 @@
+{
+  "name": "pico-ue-helper",
+  "displayName": "PICO UE Helper",
+  "description": "PICO extension for assisting Unreal Engine and PICO XR development from .uproject context menus in VS Code or Trae",
+  "markdown": "github",
+  "icon": "icon.png",
+  "version": "0.0.2",
+  "publisher": "PICO-XR",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PICO-XR/pico-ue-helper.git"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:picoUeHelper.openUnrealEditor",
+    "onCommand:picoUeHelper.generateOrRefreshProject",
+    "onCommand:picoUeHelper.packageAndroidApk",
+    "onCommand:picoUeHelper.installApkAndStartLogcat",
+    "onCommand:picoUeHelper.installApkAndStartInsightsTrace",
+    "onCommand:picoUeHelper.packagePlugin",
+    "onCommand:picoUeHelper.queryManagedOperation",
+    "onCommand:picoUeHelper.registerUnrealMcp",
+    "workspaceContains:**/*.uproject",
+    "workspaceContains:**/*.uplugin"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "picoUeHelper.openUnrealEditor",
+        "title": "UE: Open Project"
+      },
+      {
+        "command": "picoUeHelper.generateOrRefreshProject",
+        "title": "UE: Generate Or Refresh Project"
+      },
+      {
+        "command": "picoUeHelper.queryManagedOperation",
+        "title": "UE: Query Current Operation"
+      },
+      {
+        "command": "picoUeHelper.setupAndroidSdk",
+        "title": "UE: Setup Android SDK"
+      },
+      {
+        "command": "picoUeHelper.buildWin64Editor",
+        "title": "UE: Build Editor"
+      },
+      {
+        "command": "picoUeHelper.triggerLiveCoding",
+        "title": "UE: Trigger Live Coding",
+        "enablement": "isWindows"
+      },
+      {
+        "command": "picoUeHelper.buildAndroid",
+        "title": "UE: Build Android"
+      },
+      {
+        "command": "picoUeHelper.packageAndroidApk",
+        "title": "UE: Package Android APK"
+      },
+      {
+        "command": "picoUeHelper.installApkAndStartLogcat",
+        "title": "UE: Install APK And Start Logcat"
+      },
+      {
+        "command": "picoUeHelper.installApkAndStartInsightsTrace",
+        "title": "UE: Install APK And Start Insights Trace"
+      },
+      {
+        "command": "picoUeHelper.packagePlugin",
+        "title": "UE: Package Plugin"
+      },
+      {
+        "command": "picoUeHelper.startLogMonitor",
+        "title": "UE: Start Log Monitor"
+      },
+      {
+        "command": "picoUeHelper.stopLogMonitor",
+        "title": "UE: Stop Log Monitor"
+      },
+      {
+        "command": "picoUeHelper.cancelManagedOperation",
+        "title": "UE: Cancel Current Operation"
+      },
+      {
+        "command": "picoUeHelper.registerUnrealMcp",
+        "title": "UE: Register/Reconnect Unreal MCP Client"
+      }
+    ],
+    "submenus": [
+      {
+        "id": "picoUeHelper.submenu",
+        "label": "PICO UE Helper"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "submenu": "picoUeHelper.submenu",
+          "group": "navigation@-100"
+        }
+      ],
+      "editor/context": [
+        {
+          "submenu": "picoUeHelper.submenu",
+          "when": "resourceScheme == file",
+          "group": "navigation@-100"
+        }
+      ],
+      "picoUeHelper.submenu": [
+        {
+          "command": "picoUeHelper.openUnrealEditor",
+          "group": "1_main@1"
+        },
+        {
+          "command": "picoUeHelper.setupAndroidSdk",
+          "group": "1_main@3"
+        },
+        {
+          "command": "picoUeHelper.generateOrRefreshProject",
+          "group": "1_main@2"
+        },
+        {
+          "command": "picoUeHelper.buildWin64Editor",
+          "group": "1_main@4"
+        },
+        {
+          "command": "picoUeHelper.triggerLiveCoding",
+          "when": "isWindows",
+          "group": "1_main@5"
+        },
+        {
+          "command": "picoUeHelper.buildAndroid",
+          "group": "1_main@6"
+        },
+        {
+          "command": "picoUeHelper.packageAndroidApk",
+          "group": "1_main@7"
+        },
+        {
+          "command": "picoUeHelper.installApkAndStartLogcat",
+          "group": "1_main@8"
+        },
+        {
+          "command": "picoUeHelper.installApkAndStartInsightsTrace",
+          "group": "1_main@9"
+        },
+        {
+          "command": "picoUeHelper.packagePlugin",
+          "when": "resourceExtname == .uplugin",
+          "group": "1_main@10"
+        },
+        {
+          "command": "picoUeHelper.startLogMonitor",
+          "group": "1_main@11"
+        },
+        {
+          "command": "picoUeHelper.stopLogMonitor",
+          "group": "1_main@12"
+        },
+        {
+          "command": "picoUeHelper.registerUnrealMcp",
+          "group": "1_main@13"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "PICO UE Helper",
+      "properties": {
+        "picoUeHelper.unrealEditorPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional full path to the Unreal Editor executable or app. For example, UnrealEditor.exe on Windows or UnrealEditor.app on macOS. Leave empty to resolve the engine from the .uproject EngineAssociation first, then fall back to a sibling .code-workspace file."
+        },
+        "picoUeHelper.buildBatchPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional full path to the Unreal build script. For example, Build.bat on Windows or Engine/Build/BatchFiles/Mac/Build.sh on macOS. Leave empty to resolve the engine from the .uproject EngineAssociation first, then fall back to a sibling .code-workspace file."
+        },
+        "picoUeHelper.unrealVersionSelectorPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional full path to UnrealVersionSelector.exe. Leave empty to let the extension detect it from Windows file associations or the default Epic Launcher location, used as a fallback when UnrealEditor.exe or Build.bat cannot be resolved directly."
+        },
+        "picoUeHelper.showWelcomeMessage": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a welcome message when a .uproject file is detected."
+        },
+        "picoUeHelper.setupAndroidBatPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional full path to the Unreal Android setup script. For example, SetupAndroid.bat on Windows or SetupAndroid.command on macOS. Leave empty to resolve it from the engine root."
+        },
+        "picoUeHelper.androidNonInteractive": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run the Unreal Android setup script in non-interactive mode."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "prepackage": "npm run compile",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.5.4"
+  }
+}

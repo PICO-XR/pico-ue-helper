@@ -1,0 +1,6 @@
+.vscode/**
+src/**
+.gitignore
+tsconfig.json
+debug-*.md
+run-*-debug.ps1
